@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 
@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0b1933">
 
-<title> ALOMINLIFT</title>
+<title>ALOMINLIFT</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -498,32 +498,79 @@ input:focus {
 
 }
 
-
-
 /* ورود نمایشی */
-.login-screen { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:22px; background:var(--background); }
-.login-card { width:100%; max-width:420px; background:#fff; border:1px solid var(--border); border-radius:20px; padding:28px 24px; box-shadow:0 10px 30px rgba(11,25,51,.10); text-align:center; }
-.login-card .brand { font-size:29px; }
-.login-card .description { margin:10px 0 22px; }
-.login-card input { margin-bottom:13px; }
-.login-error { min-height:24px; color:var(--red); font-size:13px; font-weight:700; margin-top:10px; }
-.help-content { color:#53657e; font-size:14px; line-height:2.1; font-weight:600; }
-.help-content h3 { color:var(--navy); font-size:16px; margin:18px 0 6px; }
-.help-content ol { padding-right:22px; }
+
+.login-screen {
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:22px;
+    background:var(--background);
+}
+
+.login-card {
+    width:100%;
+    max-width:420px;
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:28px 24px;
+    box-shadow:0 10px 30px rgba(11,25,51,.10);
+    text-align:center;
+}
+
+.login-card .brand {
+    font-size:29px;
+}
+
+.login-card .description {
+    margin:10px 0 22px;
+}
+
+.login-card input {
+    margin-bottom:13px;
+}
+
+.login-error {
+    min-height:24px;
+    color:var(--red);
+    font-size:13px;
+    font-weight:700;
+    margin-top:10px;
+}
+
+.help-content {
+    color:#53657e;
+    font-size:14px;
+    line-height:2.1;
+    font-weight:600;
+}
+
+.help-content h3 {
+    color:var(--navy);
+    font-size:16px;
+    margin:18px 0 6px;
+}
+
+.help-content ol {
+    padding-right:22px;
+}
 
 </style>
 
-    <link rel="manifest" href="./manifest.webmanifest">
-    <meta name="theme-color" content="#0b1933">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <link rel="apple-touch-icon" href="./icons/icon-192.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#0b1933">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
 
 </head>
 
 <body>
 
-<!-- ورود نمایشی؛ احراز هویت واقعی در مرحله بعد سمت ESP32 انجام می‌شود -->
+<!-- ورود نمایشی -->
+
 <div id="loginScreen" class="login-screen">
     <div class="login-card">
         <img src="./logo.png?v=4" class="logo" alt="ALOMINLIFT Logo">
@@ -531,13 +578,17 @@ input:focus {
         <div class="brand-line"></div>
         <div class="subtitle">سیستم هوشمند مدیریت دسترسی آسانسور</div>
         <p class="description">برای ورود، نام کاربری و رمز عبور را وارد کنید.</p>
+
         <form onsubmit="return demoLogin(event)">
             <label for="loginUser">نام کاربری</label>
             <input id="loginUser" type="text" autocomplete="username" placeholder="نام کاربری" required>
+
             <label for="loginPass">رمز عبور</label>
             <input id="loginPass" type="password" autocomplete="current-password" placeholder="رمز عبور" required>
+
             <button class="main-button" type="submit">ورود به سامانه</button>
         </form>
+
         <div id="loginError" class="login-error"></div>
     </div>
 </div>
@@ -545,13 +596,10 @@ input:focus {
 <div class="container" id="appShell" style="display:none">
 
     <!-- سربرگ -->
+
     <div class="header">
 
-        <img
-            src="./logo.png?v=4"
-            class="logo"
-            alt="ALOMINLIFT Logo"
-        >
+        <img src="./logo.png?v=4" class="logo" alt="ALOMINLIFT Logo">
 
         <h1 class="brand">ALOMINLIFT</h1>
 
@@ -563,51 +611,37 @@ input:focus {
 
     </div>
 
-
     <!-- صفحه اصلی -->
+
     <div id="homePage" class="page active">
 
         <div class="card">
 
             <button class="menu-button" onclick="showPage('registerPage')">
-
                 <div class="menu-icon">＋</div>
-
                 <div class="menu-text">
                     <strong>ثبت کارت</strong>
                     <small>ثبت کارت جدید و اختصاص شماره واحد</small>
                 </div>
-
                 <span class="arrow">‹</span>
-
             </button>
 
-
             <button class="menu-button" onclick="showPage('managePage')">
-
                 <div class="menu-icon">▤</div>
-
                 <div class="menu-text">
                     <strong>مدیریت کارت</strong>
                     <small>مدیریت واحدهای غیرمجاز ساختمان</small>
                 </div>
-
                 <span class="arrow">‹</span>
-
             </button>
 
-
             <button class="menu-button" onclick="showPage('settingsPage')">
-
                 <div class="menu-icon">⚙</div>
-
                 <div class="menu-text">
                     <strong>تنظیمات</strong>
                     <small>تنظیمات و پیکربندی دستگاه</small>
                 </div>
-
                 <span class="arrow">‹</span>
-
             </button>
 
             <button class="menu-button" onclick="showPage('helpPage')">
@@ -620,11 +654,10 @@ input:focus {
             </button>
 
         </div>
-
     </div>
 
-
     <!-- صفحه ثبت کارت -->
+
     <div id="registerPage" class="page">
 
         <button class="back-button" onclick="showPage('homePage')">
@@ -634,11 +667,8 @@ input:focus {
         <div class="card">
 
             <div class="section-heading">
-
                 <div class="section-icon">＋</div>
-
                 <h2 class="section-title">ثبت کارت جدید</h2>
-
             </div>
 
             <p class="description">
@@ -680,11 +710,10 @@ input:focus {
             </div>
 
         </div>
-
     </div>
 
-
     <!-- صفحه مدیریت واحدها -->
+
     <div id="managePage" class="page">
 
         <button class="back-button" onclick="showPage('homePage')">
@@ -694,11 +723,8 @@ input:focus {
         <div class="card">
 
             <div class="section-heading">
-
                 <div class="section-icon">▤</div>
-
                 <h2 class="section-title">مدیریت واحدهای غیرمجاز</h2>
-
             </div>
 
             <p class="description">
@@ -730,11 +756,8 @@ input:focus {
             <div id="manageStatus" class="status"></div>
 
             <div class="list-title">
-
                 <span>فهرست واحدهای غیرمجاز</span>
-
                 <span class="counter" id="blockedCount">۰ واحد</span>
-
             </div>
 
             <div id="blockedList">
@@ -742,11 +765,10 @@ input:focus {
             </div>
 
         </div>
-
     </div>
 
-
     <!-- صفحه تنظیمات -->
+
     <div id="settingsPage" class="page">
 
         <button class="back-button" onclick="showPage('homePage')">
@@ -764,59 +786,101 @@ input:focus {
             </p>
 
         </div>
-
     </div>
 
-
     <!-- صفحه راهنما -->
+
     <div id="helpPage" class="page">
-        <button class="back-button" onclick="showPage('homePage')">← بازگشت به صفحه اصلی</button>
+
+        <button class="back-button" onclick="showPage('homePage')">
+            ← بازگشت به صفحه اصلی
+        </button>
+
         <div class="card">
+
             <div class="section-heading">
                 <div class="section-icon">؟</div>
                 <h2 class="section-title">راهنمای استفاده</h2>
             </div>
+
             <div class="help-content">
+
                 <h3>۱. اتصال به دستگاه</h3>
+
                 <ol>
                     <li>دستگاه کنترل دسترسی را روشن کنید.</li>
                     <li>در تنظیمات Wi-Fi تلفن همراه، شبکه بی‌سیم دستگاه را پیدا و به آن متصل شوید.</li>
                     <li>پس از اتصال، صفحه مدیریت دستگاه را در مرورگر باز کنید.</li>
                 </ol>
+
                 <h3>۲. ثبت کارت</h3>
-                <p>گزینه «ثبت کارت» را انتخاب کنید، شماره واحد را وارد کنید و دکمه ثبت را بزنید. سپس کارت را مقابل کارت‌خوان قرار دهید و تا نمایش پیام نتیجه صبر کنید. برای هر واحد می‌توان چند کارت ثبت کرد.</p>
+
+                <p>
+                    گزینه «ثبت کارت» را انتخاب کنید، شماره واحد را وارد کنید و دکمه ثبت را بزنید.
+                    سپس کارت را مقابل کارت‌خوان قرار دهید و تا نمایش پیام نتیجه صبر کنید.
+                    برای هر واحد می‌توان چند کارت ثبت کرد.
+                </p>
+
                 <h3>۳. مدیریت واحدهای غیرمجاز</h3>
-                <p>در بخش «مدیریت کارت»، شماره واحد موردنظر را به فهرست اضافه کنید. با این کار تمام کارت‌های ثبت‌شده برای آن واحد غیرفعال می‌شوند. برای فعال‌سازی دوباره، واحد را از فهرست حذف کنید.</p>
+
+                <p>
+                    در بخش «مدیریت کارت»، شماره واحد موردنظر را به فهرست اضافه کنید.
+                    با این کار تمام کارت‌های ثبت‌شده برای آن واحد غیرفعال می‌شوند.
+                    برای فعال‌سازی دوباره، واحد را از فهرست حذف کنید.
+                </p>
+
                 <h3>۴. تنظیمات</h3>
-                <p>بخش تنظیمات در نسخه فعلی نمایشی است و امکانات آن در نسخه بعدی فعال خواهد شد.</p>
-                <p><strong>توجه:</strong> برای عملکرد صحیح، تلفن همراه باید به شبکه Wi-Fi خود دستگاه متصل باشد.</p>
+
+                <p>
+                    بخش تنظیمات در نسخه فعلی نمایشی است و امکانات آن در نسخه بعدی فعال خواهد شد.
+                </p>
+
+                <p>
+                    <strong>توجه:</strong>
+                    برای عملکرد صحیح، تلفن همراه باید به شبکه Wi-Fi خود دستگاه متصل باشد.
+                </p>
+
             </div>
         </div>
     </div>
 
-
     <!-- پایین صفحه -->
+
     <div class="footer">
         ALOMINLIFT | ACCESS CONTROL SYSTEM
     </div>
 
 </div>
 
-
 <script>
 
-// ورود نمایشی در نسخه ارائه پوسته
+// =====================================
+// تنظیمات ارتباط با ESP32
+// =====================================
+
+const API_BASE = 'http://192.168.4.1';
+
+// ورود نمایشی
+
 function demoLogin(event) {
+
     event.preventDefault();
+
     const user = document.getElementById('loginUser').value.trim();
     const pass = document.getElementById('loginPass').value;
+
     if (user === 'admin' && pass === '123456') {
+
         document.getElementById('loginScreen').style.display = 'none';
         document.getElementById('appShell').style.display = 'block';
         document.getElementById('loginError').textContent = '';
+
         return false;
     }
-    document.getElementById('loginError').textContent = 'نام کاربری یا رمز عبور صحیح نیست.';
+
+    document.getElementById('loginError').textContent =
+        'نام کاربری یا رمز عبور صحیح نیست.';
+
     return false;
 }
 
@@ -835,9 +899,7 @@ function showPage(pageId) {
     if (pageId === 'managePage') {
         loadBlockedUnits();
     }
-
 }
-
 
 // =====================================
 // نمایش پیام
@@ -848,20 +910,50 @@ function showMessage(elementId, message, type) {
     const element = document.getElementById(elementId);
 
     element.className = 'status ' + type;
-
     element.textContent = message;
-
 }
 
+// =====================================
+// ارتباط با ESP32
+// =====================================
+
+async function deviceFetch(path, options = {}) {
+
+    const controller = new AbortController();
+
+    const timeout = setTimeout(() => {
+        controller.abort();
+    }, 8000);
+
+    try {
+
+        const response = await fetch(
+            API_BASE + path,
+            {
+                ...options,
+                signal: controller.signal,
+                cache: 'no-store'
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error('HTTP ' + response.status);
+        }
+
+        return response;
+
+    } finally {
+
+        clearTimeout(timeout);
+    }
+}
 
 // =====================================
 // ثبت کارت
 // =====================================
 
 let registerTimer = null;
-
 let isRegistering = false;
-
 
 async function registerCard() {
 
@@ -873,7 +965,6 @@ async function registerCard() {
 
     const result = document.getElementById('registerResult');
 
-
     if (!unit || Number(unit) < 1 || Number(unit) > 9999) {
 
         showMessage(
@@ -883,29 +974,24 @@ async function registerCard() {
         );
 
         return;
-
     }
-
 
     isRegistering = true;
 
     button.disabled = true;
-
     button.textContent = 'در حال ارسال درخواست...';
 
     result.style.display = 'none';
 
-
     showMessage(
         'registerStatus',
-        'درخواست ثبت ارسال شد. کارت را مقابل دستگاه قرار دهید.',
+        'در حال ارتباط با دستگاه...',
         'info'
     );
 
-
     try {
 
-        const response = await fetch(
+        const response = await deviceFetch(
             '/register?unit=' +
             encodeURIComponent(unit) +
             '&t=' + Date.now()
@@ -914,27 +1000,36 @@ async function registerCard() {
         const answer = (await response.text()).trim();
 
         if (answer !== 'OK') {
-            throw new Error(answer);
+            throw new Error(answer || 'پاسخ نامعتبر از دستگاه');
         }
-
-        startStatusPolling();
-
-    }
-
-    catch (error) {
 
         showMessage(
             'registerStatus',
-            'ارتباط با دستگاه برقرار نشد یا دستگاه مشغول است.',
+            'درخواست ثبت ارسال شد. کارت را مقابل دستگاه قرار دهید.',
+            'info'
+        );
+
+        startStatusPolling();
+
+    } catch (error) {
+
+        let message = 'ارتباط با دستگاه برقرار نشد.';
+
+        if (error.name === 'AbortError') {
+            message = 'زمان انتظار برای پاسخ دستگاه به پایان رسید.';
+        } else if (error.message) {
+            message += ' ' + error.message;
+        }
+
+        showMessage(
+            'registerStatus',
+            message,
             'error'
         );
 
         finishRegistration();
-
     }
-
 }
-
 
 // =====================================
 // بررسی وضعیت ثبت کارت
@@ -948,10 +1043,11 @@ function startStatusPolling() {
 
         try {
 
-            const response = await fetch('/status?t=' + Date.now());
+            const response = await deviceFetch(
+                '/status?t=' + Date.now()
+            );
 
             const status = (await response.text()).trim();
-
 
             if (status === 'WAITING') {
 
@@ -963,7 +1059,6 @@ function startStatusPolling() {
 
             }
 
-
             else if (status === 'PROCESSING') {
 
                 showMessage(
@@ -974,11 +1069,9 @@ function startStatusPolling() {
 
             }
 
-
             else if (status.startsWith('REGISTERED:')) {
 
                 const parts = status.split(':');
-
 
                 document.getElementById('resultUID').textContent =
                     parts[1] || '-';
@@ -986,14 +1079,10 @@ function startStatusPolling() {
                 document.getElementById('resultUnit').textContent =
                     parts[2] || '-';
 
-
                 document.getElementById('registerResult').style.display =
                     'block';
 
-
-                // پاک کردن شماره واحد پس از ثبت موفق
                 document.getElementById('unitNumber').value = '';
-
 
                 showMessage(
                     'registerStatus',
@@ -1001,11 +1090,9 @@ function startStatusPolling() {
                     'success'
                 );
 
-
                 finishRegistration();
 
             }
-
 
             else if (status !== 'IDLE') {
 
@@ -1026,37 +1113,28 @@ function startStatusPolling() {
 
                 };
 
-
                 showMessage(
                     'registerStatus',
                     errors[status] || 'خطا در ثبت کارت: ' + status,
                     'error'
                 );
 
-
                 finishRegistration();
-
             }
 
-        }
-
-
-        catch (error) {
+        } catch (error) {
 
             showMessage(
                 'registerStatus',
-                'ارتباط با دستگاه قطع شد.',
+                'ارتباط با دستگاه قطع شد. خطا: ' + error.message,
                 'error'
             );
 
             finishRegistration();
-
         }
 
-    }, 300);
-
+    }, 500);
 }
-
 
 // =====================================
 // پایان عملیات ثبت
@@ -1071,11 +1149,8 @@ function finishRegistration() {
     const button = document.getElementById('registerButton');
 
     button.disabled = false;
-
     button.textContent = 'ثبت کارت جدید';
-
 }
-
 
 // =====================================
 // دریافت فهرست واحدهای غیرمجاز
@@ -1088,17 +1163,11 @@ async function loadBlockedUnits() {
     list.innerHTML =
         '<div class="empty-list">در حال دریافت فهرست...</div>';
 
-
     try {
 
-        const response = await fetch(
+        const response = await deviceFetch(
             '/api/blocked?t=' + Date.now()
         );
-
-        if (!response.ok) {
-            throw new Error('HTTP ' + response.status);
-        }
-
 
         const units = await response.json();
 
@@ -1106,21 +1175,14 @@ async function loadBlockedUnits() {
             throw new Error('Invalid data');
         }
 
-
         renderBlockedUnits(units);
 
-    }
-
-
-    catch (error) {
+    } catch (error) {
 
         list.innerHTML =
             '<div class="empty-list">ارتباط با بخش مدیریت برقرار نشد.</div>';
-
     }
-
 }
-
 
 // =====================================
 // نمایش فهرست واحدها
@@ -1130,10 +1192,8 @@ function renderBlockedUnits(units) {
 
     const list = document.getElementById('blockedList');
 
-
     document.getElementById('blockedCount').textContent =
         units.length.toLocaleString('fa-IR') + ' واحد';
-
 
     if (!units.length) {
 
@@ -1141,12 +1201,9 @@ function renderBlockedUnits(units) {
             '<div class="empty-list">هیچ واحد غیرمجازی ثبت نشده است.</div>';
 
         return;
-
     }
 
-
     list.innerHTML = '';
-
 
     units.forEach(unit => {
 
@@ -1154,9 +1211,7 @@ function renderBlockedUnits(units) {
 
         item.className = 'blocked-item';
 
-
         const info = document.createElement('div');
-
 
         const number = document.createElement('div');
 
@@ -1165,7 +1220,6 @@ function renderBlockedUnits(units) {
         number.textContent =
             'واحد ' + unit.toLocaleString('fa-IR');
 
-
         const label = document.createElement('small');
 
         label.className = 'blocked-label';
@@ -1173,11 +1227,8 @@ function renderBlockedUnits(units) {
         label.textContent =
             'تمام کارت‌های این واحد غیرفعال هستند';
 
-
         info.appendChild(number);
-
         info.appendChild(label);
-
 
         const removeButton = document.createElement('button');
 
@@ -1187,17 +1238,12 @@ function renderBlockedUnits(units) {
 
         removeButton.onclick = () => removeBlockedUnit(unit);
 
-
         item.appendChild(info);
-
         item.appendChild(removeButton);
 
         list.appendChild(item);
-
     });
-
 }
-
 
 // =====================================
 // افزودن واحد غیرمجاز
@@ -1209,7 +1255,6 @@ async function addBlockedUnit() {
 
     const unit = Number(input.value);
 
-
     if (!Number.isInteger(unit) || unit < 1 || unit > 9999) {
 
         showMessage(
@@ -1219,35 +1264,28 @@ async function addBlockedUnit() {
         );
 
         return;
-
     }
-
 
     try {
 
-        const response = await fetch('/api/blocked/add', {
-
-            method: 'POST',
-
-            headers: {
-                'Content-Type': 'application/x-www-form-urlencoded'
-            },
-
-            body: 'unit=' + encodeURIComponent(unit)
-
-        });
-
+        const response = await deviceFetch(
+            '/api/blocked/add',
+            {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                },
+                body: 'unit=' + encodeURIComponent(unit)
+            }
+        );
 
         const result = (await response.text()).trim();
 
-
-        if (!response.ok || result !== 'OK') {
+        if (result !== 'OK') {
             throw new Error(result);
         }
 
-
         input.value = '';
-
 
         showMessage(
             'manageStatus',
@@ -1256,24 +1294,17 @@ async function addBlockedUnit() {
             'success'
         );
 
-
         loadBlockedUnits();
 
-    }
-
-
-    catch (error) {
+    } catch (error) {
 
         showMessage(
             'manageStatus',
             'افزودن واحد انجام نشد. ارتباط با دستگاه را بررسی کنید.',
             'error'
         );
-
     }
-
 }
-
 
 // =====================================
 // حذف واحد غیرمجاز
@@ -1288,29 +1319,24 @@ async function removeBlockedUnit(unit) {
         return;
     }
 
-
     try {
 
-        const response = await fetch('/api/blocked/remove', {
-
-            method: 'POST',
-
-            headers: {
-                'Content-Type': 'application/x-www-form-urlencoded'
-            },
-
-            body: 'unit=' + encodeURIComponent(unit)
-
-        });
-
+        const response = await deviceFetch(
+            '/api/blocked/remove',
+            {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                },
+                body: 'unit=' + encodeURIComponent(unit)
+            }
+        );
 
         const result = (await response.text()).trim();
 
-
-        if (!response.ok || result !== 'OK') {
+        if (result !== 'OK') {
             throw new Error(result);
         }
-
 
         showMessage(
             'manageStatus',
@@ -1318,34 +1344,38 @@ async function removeBlockedUnit(unit) {
             'success'
         );
 
-
         loadBlockedUnits();
 
-    }
-
-
-    catch (error) {
+    } catch (error) {
 
         showMessage(
             'manageStatus',
             'حذف واحد انجام نشد. ارتباط با دستگاه را بررسی کنید.',
             'error'
         );
-
     }
-
 }
 
 </script>
 
-
 <script>
+
+// ثبت Service Worker
+
 if ("serviceWorker" in navigator) {
+
     window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./service-worker.js").catch(() => {});
+
+        navigator.serviceWorker.register("./service-worker.js")
+            .catch(error => {
+                console.log("Service Worker Error:", error);
+            });
+
     });
 }
+
 </script>
 
 </body>
 </html>
+```
